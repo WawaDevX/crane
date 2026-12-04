@@ -7,6 +7,9 @@
 
 Crane is an **experimental** container management CLI and runtime made in GO.
 
+<img width="1200" height="600" alt="demo" src="https://github.com/user-attachments/assets/68666d6e-311d-44f4-ba5a-895c5afe244f" />
+
+
 TODO:
 - [x] Basic pulling any images from dockerhub using cranepm.
 - [x] Running containers with crane.
