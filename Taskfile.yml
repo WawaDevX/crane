@@ -1,0 +1,25 @@
+
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+tasks:
+  default:
+    desc: Builds for the selected platform.
+    vars:
+      HOST_OS:
+        sh: go env GOOS
+      HOST_ARCH:
+        sh: go env GOARCH
+      PLATFORM: '{{.PLATFORM | default .HOST_OS}}'
+    cmds:
+      - mkdir -p build/{{.PLATFORM}}
+      - GOOS={{.PLATFORM}} GOARCH={{.HOST_ARCH}} go build -o build/{{.PLATFORM}}/crane ./src/cmd/crane
+      - GOOS={{.PLATFORM}} GOARCH={{.HOST_ARCH}} go build -o build/{{.PLATFORM}}/cranepm ./src/cmd/cranepm
+    silent: true
+
+  clean:
+    desc: Clean all build artifacts.
+    cmds:
+      - rm -rf build
+    silent: true
