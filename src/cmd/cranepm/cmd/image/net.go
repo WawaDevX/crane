@@ -16,10 +16,17 @@ import (
 	"resty.dev/v3"
 )
 
-func Pull(image string, url string) {
-
+/* Pull an image from the docker registry
+| image: the image to pull( name:tag )
+*/
+func Pull(image string) {
 	named, err := reference.ParseNormalizedNamed(image)
 	repository := reference.Path(named)
+
+	tag :=  strings.Split(image, ":")[1] 
+
+	url := "https://registry-1.docker.io/v2/" + repository +  "/manifests/" + tag 
+
 	if err != nil {} 
 	token, err:= GetToken(repository)
 
