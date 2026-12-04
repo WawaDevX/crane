@@ -12,7 +12,7 @@ var hostname string
 
 var runCmd = &cobra.Command{
 	Use:          "run [flags] <executable> [arguments...]",
-	Short:        "Run a command inside a container",
+	Short:        "Run a container",
 	Args:         cobra.MinimumNArgs(1),
 	SilenceUsage: true,
 	SilenceErrors: true,
